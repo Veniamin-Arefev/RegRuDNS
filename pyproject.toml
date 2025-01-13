@@ -1,0 +1,43 @@
+[build-system]
+requires = [
+    "setuptools >= 75.1.0",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regrudns"
+description = "Reg.ru DNS authenticator plugin for Certbot"
+requires-python = ">=3.9"
+authors = [
+    { name = "Veniamin Arefev", email = "veniamin.arefev@mail.ru" },
+]
+version = "1.0.0"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    'acme>=0.21.1',
+    'certbot>=0.21.1',
+    'requests>=2.9.1',
+    'mock',
+    'setuptools',
+    'zope.interface',
+]
+
+[project.scripts]
+black = "black:patched_main"
+
+[project.entry-points."certbot.plugins"]
+reg_ru_dns = "regrudns.regrudns:Authenticator"
